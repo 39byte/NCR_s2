@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ 테마 변수 ============ */
+:root {
+  --std-radius: 6px;
+  --card-radius: 12px;
+
+  /* 라이트(기본) */
+  --bg-color: #ffffff;
+  --text-color: #1a1a1a;
+  --container-bg: #ffffff;
+  --input-bg: #ffffff;
+  --border-color: #cccccc;
+  --calendar-header-bg: #fdfdfd;
+  --calendar-day-bg: #ffffff;
+  --calendar-empty-bg: #f7f7f7;
+  --main-brand-color: #b2dfdb;
+  --button-text: #0a3d3a;
+  --line-extra-border: rgba(0, 0, 0, 0.12);
+}
+
+.theme-dark,
+html[data-theme="dark"] {
+  --bg-color: #252526;
+  --text-color: #e0e0e0;
+  --container-bg: #2d2d2d;
+  --input-bg: #3c3c3c;
+  --border-color: #454545;
+  --calendar-header-bg: #333333;
+  --calendar-day-bg: #2d2d2d;
+  --calendar-empty-bg: #252526;
+  --main-brand-color: #004246;
+  --button-text: #ffffff;
+  --line-extra-border: rgba(255, 255, 255, 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] {
+    --bg-color: #252526;
+    --text-color: #e0e0e0;
+    --container-bg: #2d2d2d;
+    --input-bg: #3c3c3c;
+    --border-color: #454545;
+    --calendar-header-bg: #333333;
+    --calendar-day-bg: #2d2d2d;
+    --calendar-empty-bg: #252526;
+    --main-brand-color: #004246;
+    --button-text: #ffffff;
+    --line-extra-border: rgba(255, 255, 255, 0.25);
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============ 공통 컴포넌트 ============ */
+.brand-bar {
+  background-color: var(--main-brand-color);
+  height: 3.5rem;
+}
+
+.btn-brand {
+  background-color: var(--main-brand-color);
+  color: var(--button-text);
+  border-radius: var(--std-radius);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 0.65rem 1.3rem;
+  font-weight: 700;
+  transition: filter 0.15s ease;
+}
+.btn-brand:hover {
+  filter: brightness(0.95);
+}
+.btn-brand:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.field {
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--std-radius);
+  padding: 0.5rem 0.7rem;
+  width: 100%;
+}
+.field:focus {
+  outline: 2px solid var(--main-brand-color);
+  outline-offset: -1px;
+}
+
+.card {
+  background: var(--container-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ============ 캘린더 ============ */
+.calendar-container {
+  background: var(--container-bg);
+  padding: 20px;
+  border-radius: var(--card-radius);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border-color);
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: 1px solid var(--border-color);
+}
+.calendar-header {
+  font-weight: 600;
+  background: var(--calendar-header-bg);
+  padding: 12px 0;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+}
+.calendar-day {
+  padding: 8px;
+  min-height: 95px;
+  position: relative;
+  font-size: 0.85rem;
+  background: var(--calendar-day-bg);
+  border: 0.5px solid var(--border-color);
+}
+.calendar-day:hover {
+  z-index: 100;
+}
+.calendar-day.empty {
+  background-color: var(--calendar-empty-bg);
+}
+.calendar-day.today {
+  background-color: var(--main-brand-color);
+  color: #000;
+  font-weight: bold;
+}
+.rental-line {
+  height: 8px;
+  border-radius: 4px;
+  margin-top: 4px;
+  cursor: pointer;
+  border: 1px solid var(--line-extra-border);
+  position: relative;
+}
+.rental-line:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.95);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: var(--std-radius);
+  white-space: nowrap;
+  z-index: 9999;
+  font-size: 0.75rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
